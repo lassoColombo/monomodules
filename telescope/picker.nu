@@ -6,10 +6,6 @@
 # not a degraded telescope, it is a worse `get`. So skim (the `sk` command from
 # nu_plugin_skim) is a hard dependency, and `require-picker` says so in as many
 # words rather than letting `sk` fail as an unknown external command.
-#
-# This is the one module where that trade is right. zz's list of paths is worth
-# choosing from either way, so zz carries both pickers on a switch; telescope has
-# nothing to offer without a pane.
 
 # Checked at the ENTRY points — `explore` and `find` — not here, because every
 # `choose` in this module sits inside a `try` that turns an error into "the user
@@ -26,9 +22,8 @@ export def require-picker [] {
 #
 # SIDE is generous — the pane holds a `table --expand` of whatever you are
 # drilling through, and a value tree would rather have columns than a longer list
-# of keys it has already shown you. zz splits the same terminal 62/38 because its
-# rows are paths worth reading; telescope's rows are keys, and the answer is on
-# the other side.
+# of keys it has already shown you: telescope's rows are keys, and the answer
+# is on the other side.
 #
 # Below WIDE_COLS there are not enough columns to split at all, so the preview
 # goes underneath and takes the width instead. Under MIN_ROWS there is room for
