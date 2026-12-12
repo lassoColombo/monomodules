@@ -189,12 +189,12 @@ def list-services [host: string, ns: string] {
 
 def active-name-completer [] { bridge-load | columns }
 
-def ns-svc-completer [context: string] {
-  let words = $context | split row ' ' | where ($it | str length) > 0
+def ns-svc-completer [place: record] {
+  let words = $place.command
   if ($words | length) < 3 { return [] }
-  let host = $words | get 2
+  let host = $words | get 1
   if ($host | str starts-with '--') { return [] }
-  let partial = if ($context | str ends-with ' ') { "" } else { $words | last }
+  let partial = $words | last
   if ($partial | str contains '/') {
     let parts = $partial | split row '/'
     let ns = $parts | get 0
