@@ -55,9 +55,9 @@ def pane []: nothing -> record<window: string, width: int> {
 # shift-down move a line, and the mouse wheel scrolls whichever pane the pointer
 # is over — but nothing page-wise, which is what a deep value wants.
 #
-# CTRL, not alt: tmux binds alt-h/j/k/l in its root table, for pane focus, and
-# never forwards them; it binds no ctrl key there, so every one reaches the
-# pane. ctrl-d / ctrl-u page it the way they do in nvim.
+# CTRL, not alt: zellij takes alt for its own keys and leaves every ctrl key to
+# the program in the pane (~/.config/zellij/docs/architecture.md, Principles).
+# ctrl-d / ctrl-u page it the way they do in nvim.
 #
 # `--bind` REPLACES a default rather than layering over it, and those two keys
 # had defaults worth knowing about: ctrl-d was a second Abort (esc, ctrl-c and
